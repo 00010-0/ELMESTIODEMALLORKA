@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMDM | Official Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #e5e7eb; /* Gris técnico claro estilo Bruno Simon */
+            --card-bg: #ffffff;
+            --accent: #48b4e8;
+            --text-main: #1f2937;
+            --text-secondary: #6b7280;
+            --shadow: 8px 8px 0px rgba(0, 0, 0, 0.05); /* Sombras planas de maqueta */
+            --border: 2px solid #d1d5db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* --- BACKGROUND DECORATION --- */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(#9ca3af 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--card-bg);
+            border: var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            background: #f3f4f6;
+            border: 2px solid var(--accent);
+            object-fit: cover;
+        }
+
+        .profile-text h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .profile-text p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- BENTO GRID --- */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .bento-item {
+            background: var(--card-bg);
+            border: var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bento-item:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent);
+        }
+
+        .item-full {
+            grid-column: span 2;
+        }
+
+        .item-featured {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .item-featured .label { color: rgba(255,255,255,0.8); }
+
+        .icon-wrapper {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-wrapper svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--card-bg);
+            border: var(--border);
+            border-radius: 100px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 400px) {
+            header { padding: 20px; }
+            .profile-img { width: 60px; height: 60px; }
+            .profile-text h1 { font-size: 22px; }
+            .bento-item { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <div class="container">
+        <!-- Profile Section -->
+        <header>
+            <img src="https://images.unsplash.com/photo-1514525253361-bee8718a340b?auto=format&fit=crop&q=80&w=400" alt="EMDM" class="profile-img">
+            <div class="profile-text">
+                <h1>EMDM</h1>
+                <p>Official Portfolio</p>
+            </div>
+        </header>
+
+        <!-- Bento Grid -->
+        <div class="bento">
+            <!-- Spotify Featured -->
+            <a href="https://open.spotify.com/intl-es/track/1xbeWXJzTRpjotiP69Dc2u" target="_blank" class="bento-item item-full item-featured">
+                <div>
+                    <div class="label">Latest Release</div>
+                    <div class="title">En El Block</div>
+                </div>
+                <div style="margin-top: 20px; font-size: 12px; font-weight: 700;">LISTEN NOW →</div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/emdmofficial/" target="_blank" class="bento-item">
+                <div class="icon-wrapper" style="color: #E4405F;">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </div>
+                <div>
+                    <div class="label">Social</div>
+                    <div class="title">Instagram</div>
+                </div>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@EMDM" target="_blank" class="bento-item">
+                <div class="icon-wrapper" style="color: #FF0000;">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </div>
+                <div>
+                    <div class="label">Video</div>
+                    <div class="title">YouTube</div>
+                </div>
+            </a>
+
+            <!-- Spotify General -->
+            <a href="https://open.spotify.com/search/emdmofficial" target="_blank" class="bento-item item-full">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="icon-wrapper" style="margin-bottom: 0; width: 24px; height: 24px; color: #1DB954;">
+                        <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.371-.721.49-1.101.24-3.021-1.858-6.832-2.278-11.322-1.237-.43.101-.861-.18-.961-.61-.101-.43.18-.861.61-.961 4.91-1.121 9.12-.641 12.512 1.381.38.24.5.721.262 1.187zm1.47-3.27c-.301.459-.929.601-1.389.301-3.451-2.122-8.712-2.738-12.792-1.5-.521.15-1.07-.15-1.22-.671-.15-.521.15-1.07.671-1.22 4.661-1.411 10.451-.721 14.432 1.71.44.301.581.929.298 1.38zm.127-3.4c-4.141-2.461-10.981-2.691-14.941-1.49-.631.18-1.291-.18-1.47-.811-.181-.631.18-1.291.81-1.47 4.541-1.381 12.091-1.111 16.851 1.721.57.34.759 1.07.419 1.64-.339.57-1.07.76-1.669.41z"/></svg>
+                    </div>
+                    <div class="title" style="font-size: 16px;">Full Spotify Profile</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <a href="mailto:eduardotrenado627@gmail.com" class="contact-btn">BOOKING / CONTACT</a>
+            <p class="copyright">EMDM © 2024 PROTOCOL</p>
+        </footer>
+    </div>
+</body>
+</html>
